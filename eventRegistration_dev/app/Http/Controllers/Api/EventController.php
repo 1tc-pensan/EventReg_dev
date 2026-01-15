@@ -47,17 +47,13 @@ class EventController extends Controller
     }
 
     /**
-     * Filter: státusz és dátum szerint
+     * Filter: dátum szerint
      * Query param-ok: status=pending/approved/rejected, from=YYYY-MM-DD, to=YYYY-MM-DD
      */
     public function filter(Request $request)
     {
         $query = $this->checkAdmin($request) ? Event::query() : $request->user()->events();
 
-        if ($request->has('status')) {
-            $status = $request->status;
-            $query->whereHas('users', fn($q) => $q->wherePivot('status', $status));
-        }
         if ($request->has('from')) {
             $query->where('date', '>=', $request->from);
         }
